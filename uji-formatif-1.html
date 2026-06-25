@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Bab 1 | Fastabiqul Khairat: Berlomba-lomba dalam Kebaikan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .breadcrumb {
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            padding: 15px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .breadcrumb a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .quiz-header {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .quiz-label {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .material-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #1e3c72;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .score-tabs {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .score-tab {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .score-tab h3 {
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .score-tab .score-value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .identity-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .identity-section h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #856404;
+            font-size: 0.9em;
+        }
+
+        .section-block {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #1e3c72;
+        }
+
+        .section-icon {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .section-title {
+            color: #1e3c72;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1e3c72;
+        }
+
+        .question-number {
+            background: #1e3c72;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option:hover {
+            border-color: #1e3c72;
+            background: #f0f4f8;
+        }
+
+        .option input[type="radio"] {
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #27ae60;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #e74c3c;
+        }
+
+        .essay-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .essay-textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        .word-count {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .result-panel {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin: 25px 0;
+            text-align: center;
+            display: none;
+        }
+
+        .result-panel.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-score {
+            font-size: 4em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .result-detail-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .result-detail-item h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .result-detail-item p {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .navigation a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .navigation a:hover {
+            background: #f0f4f8;
+        }
+
+        footer {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 25px;
+            color: #555;
+        }
+
+        footer a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+
+        .trophy {
+            font-size: 4em;
+            margin: 15px 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.6em; }
+            .section-block { padding: 20px; }
+            .result-score { font-size: 3em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="1.html">← Kembali ke Bab 1</a> · <a href="index.html">Daftar Isi</a>
+        </div>
+
+        <!-- Quiz Header -->
+        <div class="quiz-header">
+            <div class="quiz-label">UJI FORMATIF · AL-QUR'AN HADITS</div>
+            <h1>📖 Uji Formatif · Bab 1</h1>
+            <p class="subtitle">Fastabiqul Khairat: Berlomba-lomba dalam Kebaikan</p>
+            
+            <div class="material-info">
+                <strong>Materi:</strong> Pengertian Fastabiqul Khairat, kandungan Q.S. Al-Maidah: 48, Q.S. Al-Baqarah: 148, hadits motivasi kebaikan, implementasi, perbandingan perspektif umum dan Islam, serta urgensi mempelajarinya.
+            </div>
+
+            <div class="score-tabs">
+                <div class="score-tab">
+                    <h3>📋 Bagian A: Pilihan Ganda</h3>
+                    <div class="score-value">10 soal · skor 10/soal · total 100</div>
+                </div>
+                <div class="score-tab">
+                    <h3>✍️ Bagian B: Essay</h3>
+                    <div class="score-value">5 soal · skor 20/soal · total 100</div>
+                </div>
+            </div>
+
+            <div class="score-tab" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); max-width: 300px; margin: 0 auto;">
+                <h3>Skor Akhir</h3>
+                <div class="score-value" id="finalScore">0</div>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
+                <div class="score-tab" style="background: #3498db; flex: 1; min-width: 150px;">
+                    <h3>📋 PG</h3>
+                    <div class="score-value" id="pgScore">0/100</div>
+                </div>
+                <div class="score-tab" style="background: #9b59b6; flex: 1; min-width: 150px;">
+                    <h3>✍️ Essay</h3>
+                    <div class="score-value" id="essayScore">0/100</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Identity Section -->
+        <div class="identity-section">
+            <h3>📋 Identitas Siswa</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nama Lengkap <span style="color: red;">*</span></label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label>NIS <span style="color: red;">*</span></label>
+                    <input type="text" id="nis" placeholder="Masukkan NIS" required>
+                </div>
+                <div class="form-group">
+                    <label>📅 Tanggal Ujian</label>
+                    <input type="date" id="tanggal">
+                </div>
+                <div class="form-group">
+                    <label>Kelas <span style="color: red;">*</span></label>
+                    <select id="kelas">
+                        <option value="">Pilih Kelas</option>
+                        <option>VIII A</option>
+                        <option>VIII B</option>
+                        <option>VIII C</option>
+                        <option>VIII D</option>
+                        <option>VIII E</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mata Pelajaran</label>
+                    <input type="text" value="Al-Qur'an Hadits" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Semester</label>
+                    <select id="semester">
+                        <option value="">Pilih Semester</option>
+                        <option>Semester 1 (Ganjil)</option>
+                        <option>Semester 2 (Genap)</option>
+                        <option>Semester 3 (Ganjil)</option>
+                        <option>Semester 4 (Genap)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="warning-box">
+                ⚠️ <strong>Perhatian:</strong> Harap selesaikan semua 10 soal pilihan ganda dan 5 soal essay dengan teliti! Isi <strong>Nama Lengkap</strong> dan <strong>NIS</strong> terlebih dahulu sebelum mengerjakan.
+            </div>
+        </div>
+
+        <!-- Section A: Pilihan Ganda -->
+        <div class="section-block">
+            <div class="section-header">
+                <div class="section-icon">A</div>
+                <div>
+                    <div class="section-title">Pilihan Ganda</div>
+                    <div class="section-subtitle">10 soal · skor 10 per soal</div>
+                </div>
+            </div>
+
+            <!-- Soal 1 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Secara bahasa, frasa "Fastabiqul Khairat" (فَاسْتَبِقُوا الْخَيْرَاتِ) memiliki arti…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q1" value="A"> A. Bersaing dalam memperoleh kekayaan</label>
+                    <label class="option"><input type="radio" name="q1" value="B"> B. Berlomba-lomba dalam kebaikan</label>
+                    <label class="option"><input type="radio" name="q1" value="C"> C. Menghindari perbuatan dosa</label>
+                    <label class="option"><input type="radio" name="q1" value="D"> D. Menuntut ilmu setinggi-tingginya</label>
+                </div>
+            </div>
+
+            <!-- Soal 2 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Perintah "berlomba-lomba dalam kebaikan" secara eksplisit terdapat dalam…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q2" value="A"> A. Q.S. Al-Baqarah: 148 dan Q.S. Al-Maidah: 48</label>
+                    <label class="option"><input type="radio" name="q2" value="B"> B. Q.S. Al-Fatihah: 5 dan Q.S. Yasin: 40</label>
+                    <label class="option"><input type="radio" name="q2" value="C"> C. Q.S. An-Nisa: 103 dan Q.S. Al-Ikhlas: 1</label>
+                    <label class="option"><input type="radio" name="q2" value="D"> D. Q.S. Ar-Rahman: 13 dan Q.S. Al-Kahfi: 28</label>
+                </div>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Dalam Q.S. Al-Maidah ayat 48, setelah perintah berlomba dalam kebaikan, Allah menegaskan bahwa…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q3" value="A"> A. Kebaikan akan dibalas di dunia saja</label>
+                    <label class="option"><input type="radio" name="q3" value="B"> B. Hanya kepada Allah-lah kamu semua kembali, lalu Dia memberitahukan apa yang kamu perselisihkan</label>
+                    <label class="option"><input type="radio" name="q3" value="C"> C. Manusia tidak perlu bersaing satu sama lain</label>
+                    <label class="option"><input type="radio" name="q3" value="D"> D. Semua umat memiliki agama yang sama</label>
+                </div>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Q.S. Al-Baqarah ayat 148 menyebutkan bahwa bagi setiap umat ada "kiblat" (orientasi) yang ditujunya, kemudian dilanjutkan dengan perintah…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q4" value="A"> A. Meninggalkan perbedaan agama</label>
+                    <label class="option"><input type="radio" name="q4" value="B"> B. Berlomba-lomba dalam kebaikan</label>
+                    <label class="option"><input type="radio" name="q4" value="C"> C. Menyerahkan segala urusan kepada pemimpin</label>
+                    <label class="option"><input type="radio" name="q4" value="D"> D. Fokus pada ibadah ritual saja</label>
+                </div>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Hadits "Manfaatkan lima perkara sebelum lima perkara: mudamu sebelum tuamu..." diriwayatkan oleh…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q5" value="A"> A. Imam Bukhari</label>
+                    <label class="option"><input type="radio" name="q5" value="B"> B. Imam Muslim</label>
+                    <label class="option"><input type="radio" name="q5" value="C"> C. Al-Hakim</label>
+                    <label class="option"><input type="radio" name="q5" value="D"> D. Imam Abu Daud</label>
+                </div>
+            </div>
+
+            <!-- Soal 6 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">6</span>
+                    Dalam perspektif Islam, kompetisi atau berlomba-lomba harus memiliki orientasi utama yaitu…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q6" value="A"> A. Mendapatkan pujian dari masyarakat</label>
+                    <label class="option"><input type="radio" name="q6" value="B"> B. Mengalahkan orang lain dengan cara apapun</label>
+                    <label class="option"><input type="radio" name="q6" value="C"> C. Meraih ridha Allah dan orientasi akhirat</label>
+                    <label class="option"><input type="radio" name="q6" value="D"> D. Memperoleh keuntungan materi semata</label>
+                </div>
+            </div>
+
+            <!-- Soal 7 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">7</span>
+                    Berikut yang merupakan implementasi fastabiqul khairat dalam kehidupan pelajar adalah…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q7" value="A"> A. Menyontek saat ujian agar mendapat nilai tinggi</label>
+                    <label class="option"><input type="radio" name="q7" value="B"> B. Berlomba dalam prestasi akademik dengan cara jujur dan halal</label>
+                    <label class="option"><input type="radio" name="q7" value="C"> C. Menjatuhkan teman agar terlihat lebih unggul</label>
+                    <label class="option"><input type="radio" name="q7" value="D"> D. Malas belajar karena merasa sudah cukup</label>
+                </div>
+            </div>
+
+            <!-- Soal 8 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">8</span>
+                    Perbedaan mendasar antara perspektif umum (sekuler) dan perspektif Islam dalam kompetisi terletak pada…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q8" value="A"> A. Perspektif umum tidak mengenal kompetisi</label>
+                    <label class="option"><input type="radio" name="q8" value="B"> B. Perspektif Islam berorientasi dunia-akhirat dengan landasan tauhid, sementara perspektif umum cenderung berorientasi duniawi</label>
+                    <label class="option"><input type="radio" name="q8" value="C"> C. Perspektif umum lebih unggul dari perspektif Islam</label>
+                    <label class="option"><input type="radio" name="q8" value="D"> D. Tidak ada perbedaan sama sekali</label>
+                </div>
+            </div>
+
+            <!-- Soal 9 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">9</span>
+                    Menurut hadits, amal yang paling dicintai Allah adalah…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q9" value="A"> A. Amal yang banyak sekali namun jarang dilakukan</label>
+                    <label class="option"><input type="radio" name="q9" value="B"> B. Amal yang terus-menerus (konsisten) meskipun sedikit</label>
+                    <label class="option"><input type="radio" name="q9" value="C"> C. Amal yang hanya dilakukan di bulan Ramadhan</label>
+                    <label class="option"><input type="radio" name="q9" value="D"> D. Amal yang hanya dilakukan saat ada penonton</label>
+                </div>
+            </div>
+
+            <!-- Soal 10 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">10</span>
+                    Urgensi mempelajari fastabiqul khairat di era modern antara lain adalah…
+                </div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q10" value="A"> A. Agar bisa menjadi orang kaya raya</label>
+                    <label class="option"><input type="radio" name="q10" value="B"> B. Membentuk mentalitas kompetitif positif dan menjadi benteng dari budaya individualisme negatif</label>
+                    <label class="option"><input type="radio" name="q10" value="C"> C. Agar dapat menghindari semua bentuk kompetisi</label>
+                    <label class="option"><input type="radio" name="q10" value="D"> D. Untuk menjadi yang paling sempurna di dunia</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section B: Essay -->
+        <div class="section-block">
+            <div class="section-header">
+                <div class="section-icon">B</div>
+                <div>
+                    <div class="section-title">Essay</div>
+                    <div class="section-subtitle">5 soal · skor 20 per soal</div>
+                </div>
+            </div>
+
+            <!-- Essay 1 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">1</span>
+                    Jelaskan pengertian Fastabiqul Khairat secara bahasa dan istilah! Hubungkan penjelasan Anda dengan kandungan Q.S. Al-Maidah ayat 48!
+                </div>
+                <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..." oninput="updateWordCount(this)"></textarea>
+                <div class="word-count">0 kata</div>
+            </div>
+
+            <!-- Essay 2 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">2</span>
+                    Analisislah kandungan Q.S. Al-Baqarah ayat 148! Jelaskan makna "kiblat" dalam ayat tersebut dan kaitannya dengan perintah berlomba dalam kebaikan!
+                </div>
+                <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..." oninput="updateWordCount(this)"></textarea>
+                <div class="word-count">0 kata</div>
+            </div>
+
+            <!-- Essay 3 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">3</span>
+                    Uraikan minimal 4 perbedaan mendasar antara perspektif umum (sekuler) dan perspektif Islam dalam memandang kompetisi! Berikan contoh konkret untuk masing-masing perbedaan!
+                </div>
+                <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..." oninput="updateWordCount(this)"></textarea>
+                <div class="word-count">0 kata</div>
+            </div>
+
+            <!-- Essay 4 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">4</span>
+                    Sebutkan dan jelaskan minimal 5 bentuk implementasi fastabiqul khairat dalam kehidupan sehari-hari sebagai pelajar MTs! Hubungkan dengan dalil dari Al-Qur'an atau Hadits!
+                </div>
+                <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..." oninput="updateWordCount(this)"></textarea>
+                <div class="word-count">0 kata</div>
+            </div>
+
+            <!-- Essay 5 -->
+            <div class="question-card">
+                <div class="question-text">
+                    <span class="question-number">5</span>
+                    Jelaskan mengapa mempelajari konsep fastabiqul khairat menjadi sangat urgen bagi generasi muda muslim di era modern ini! Hubungkan dengan minimal 3 tantangan zaman (individualisme, hedonisme, kompetisi negatif, dll)!
+                </div>
+                <textarea class="essay-textarea" placeholder="Tulis jawaban Anda di sini..." oninput="updateWordCount(this)"></textarea>
+                <div class="word-count">0 kata</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="submitQuiz()">✉️ KIRIM JAWABAN & LIHAT HASIL</button>
+            <button class="btn btn-secondary" onclick="downloadPDF()">📥 UNDUH PDF LENGKAP</button>
+            <button class="btn btn-warning" onclick="downloadTXT()">📄 UNDUH SKOR (TXT)</button>
+            <button class="btn btn-danger" onclick="resetQuiz()">🔄 MULAI ULANG</button>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="result-panel" id="resultPanel">
+            <div class="trophy">🏆</div>
+            <h2>Hasil Uji Formatif</h2>
+            <div class="result-score" id="resultScore">—</div>
+            <p style="font-size: 1.2em;">/ 100</p>
+            
+            <div class="result-details">
+                <div class="result-detail-item">
+                    <h4>📋 Skor PG</h4>
+                    <p id="resultPG">0/100</p>
+                </div>
+                <div class="result-detail-item">
+                    <h4>✍️ Skor Essay</h4>
+                    <p id="resultEssay">0/100</p>
+                </div>
+                <div class="result-detail-item">
+                    <h4>👤 Nama</h4>
+                    <p id="resultNama">—</p>
+                </div>
+                <div class="result-detail-item">
+                    <h4>🆔 NIS</h4>
+                    <p id="resultNIS">—</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <a href="1.html">← Kembali ke Bab 1: Fastabiqul Khairat</a>
+            <a href="2.html">Lanjut ke Bab 2 →</a>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>© 2026 · Delviati, S.Ag.</strong></p>
+            <p>MTsN 6 Agam · Hak Cipta Dilindungi Undang-Undang</p>
+            <p>Email: <a href="mailto:devidelviati@gmail.com">devidelviati@gmail.com</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Kunci jawaban PG
+        const answerKey = {
+            q1: 'B', q2: 'A', q3: 'B', q4: 'B', q5: 'C',
+            q6: 'C', q7: 'B', q8: 'B', q9: 'B', q10: 'B'
+        };
+
+        // Update word count
+        function updateWordCount(textarea) {
+            const text = textarea.value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+            textarea.nextElementSibling.textContent = words + ' kata';
+        }
+
+        // Submit quiz
+        function submitQuiz() {
+            const nama = document.getElementById('nama').value;
+            const nis = document.getElementById('nis').value;
+
+            if (!nama || !nis) {
+                alert('⚠️ Harap isi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            // Hitung skor PG
+            let pgScore = 0;
+            let correctCount = 0;
+            
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const options = document.querySelectorAll(`input[name="q${i}"]`);
+                
+                // Reset styling
+                options.forEach(opt => {
+                    opt.closest('.option').classList.remove('correct', 'incorrect');
+                });
+
+                if (selected) {
+                    const selectedOption = selected.closest('.option');
+                    if (selected.value === answerKey[`q${i}`]) {
+                        pgScore += 10;
+                        correctCount++;
+                        selectedOption.classList.add('correct');
+                    } else {
+                        selectedOption.classList.add('incorrect');
+                        // Highlight correct answer
+                        options.forEach(opt => {
+                            if (opt.value === answerKey[`q${i}`]) {
+                                opt.closest('.option').classList.add('correct');
+                            }
+                        });
+                    }
+                }
+            }
+
+            // Hitung skor essay (berdasarkan jumlah kata)
+            let essayScore = 0;
+            const essays = document.querySelectorAll('.essay-textarea');
+            essays.forEach((essay, index) => {
+                const text = essay.value.trim();
+                const words = text === '' ? 0 : text.split(/\s+/).length;
+                
+                // Penilaian berdasarkan panjang jawaban (maksimal 20 per soal)
+                let score = 0;
+                if (words >= 80) score = 20;
+                else if (words >= 50) score = 16;
+                else if (words >= 30) score = 12;
+                else if (words >= 15) score = 8;
+                else if (words > 0) score = 4;
+                
+                essayScore += score;
+            });
+
+            // Hitung skor akhir (rata-rata PG dan Essay)
+            const finalScore = Math.round((pgScore + essayScore) / 2);
+
+            // Update tampilan
+            document.getElementById('pgScore').textContent = pgScore + '/100';
+            document.getElementById('essayScore').textContent = essayScore + '/100';
+            document.getElementById('finalScore').textContent = finalScore;
+            
+            document.getElementById('resultScore').textContent = finalScore;
+            document.getElementById('resultPG').textContent = pgScore + '/100';
+            document.getElementById('resultEssay').textContent = essayScore + '/100';
+            document.getElementById('resultNama').textContent = nama;
+            document.getElementById('resultNIS').textContent = nis;
+
+            // Tampilkan panel hasil
+            document.getElementById('resultPanel').classList.add('show');
+            
+            // Scroll ke hasil
+            document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Download PDF (simulasi)
+        function downloadPDF() {
+            alert('📥 Fitur unduh PDF akan segera tersedia.\n\nSilakan gunakan Ctrl+P (Print) untuk menyimpan halaman sebagai PDF.');
+        }
+
+        // Download TXT
+        function downloadTXT() {
+            const nama = document.getElementById('nama').value || 'Belum diisi';
+            const nis = document.getElementById('nis').value || 'Belum diisi';
+            const kelas = document.getElementById('kelas').value || 'Belum dipilih';
+            const tanggal = document.getElementById('tanggal').value || 'Belum diisi';
+            
+            const pgScore = document.getElementById('pgScore').textContent;
+            const essayScore = document.getElementById('essayScore').textContent;
+            const finalScore = document.getElementById('finalScore').textContent;
+
+            let content = `HASIL UJI FORMATIF BAB 1\n`;
+            content += `Fastabiqul Khairat: Berlomba-lomba dalam Kebaikan\n`;
+            content += `==========================================\n\n`;
+            content += `Nama: ${nama}\n`;
+            content += `NIS: ${nis}\n`;
+            content += `Kelas: ${kelas}\n`;
+            content += `Tanggal: ${tanggal}\n\n`;
+            content += `SKOR:\n`;
+            content += `Pilihan Ganda: ${pgScore}\n`;
+            content += `Essay: ${essayScore}\n`;
+            content += `Skor Akhir: ${finalScore}/100\n\n`;
+            content += `==========================================\n`;
+            content += `© 2026 · Delviati, S.Ag. · MTsN 6 Agam\n`;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Uji-Formatif-Bab1-${nama.replace(/\s+/g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Reset quiz
+        function resetQuiz() {
+            if (confirm('🔄 Apakah Anda yakin ingin memulai ulang? Semua jawaban akan dihapus.')) {
+                // Reset semua radio button
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+                
+                // Reset styling
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                // Reset textarea
+                document.querySelectorAll('.essay-textarea').forEach(textarea => {
+                    textarea.value = '';
+                    textarea.nextElementSibling.textContent = '0 kata';
+                });
+                
+                // Reset skor
+                document.getElementById('pgScore').textContent = '0/100';
+                document.getElementById('essayScore').textContent = '0/100';
+                document.getElementById('finalScore').textContent = '0';
+                
+                // Sembunyikan panel hasil
+                document.getElementById('resultPanel').classList.remove('show');
+                
+                // Scroll ke atas
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Set tanggal hari ini
+        document.getElementById('tanggal').valueAsDate = new Date();
+    </script>
+</body>
+</html>
